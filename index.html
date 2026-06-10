@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LVSL Real Estate Team · Christie's International Real Estate Sereno</title>
+  <meta name="description" content="LVSL Real Estate Team — Bay Area real estate experts with Christie's International Real Estate Sereno. Buying, selling, and relocating across San Francisco, the Peninsula, East Bay, and beyond.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1C2B3A;
+      --gold: #C8A96E;
+      --gold-light: #D4BA87;
+      --cream: #FAF8F4;
+      --white: #ffffff;
+      --gray: #6B7280;
+      --light: #F3F4F6;
+      --border: rgba(200,169,110,0.2);
+      --ease: cubic-bezier(0.4,0,0.2,1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; color: var(--navy); background: #fff; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0); backdrop-filter: blur(0px);
+      transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+      padding: 0 2.5rem;
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.07);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 80px;
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; text-decoration: none;
+    }
+    .nav-logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600; letter-spacing: 0.08em;
+      color: #fff; transition: color 0.3s; line-height: 1;
+    }
+    #nav.scrolled .nav-logo-main { color: var(--navy); }
+    .nav-logo-sub {
+      font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); transition: color 0.3s; margin-top: 3px;
+    }
+    #nav.scrolled .nav-logo-sub { color: var(--gray); }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 700; color: rgba(255,255,255,0.85); text-decoration: none;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    #nav.scrolled .nav-links a { color: var(--navy); }
+    #nav.scrolled .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: #fff; text-decoration: none;
+      padding: 0.6rem 1.5rem; font-size: 0.68rem; letter-spacing: 0.14em;
+      text-transform: uppercase; font-weight: 700; transition: background 0.25s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+    .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; transition: background 0.3s; }
+    #nav.scrolled .nav-hamburger span { background: var(--navy); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center;
+      background: url('https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1800&q=85') center/cover no-repeat;
+    }
+    #hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(28,43,58,0.72) 0%, rgba(28,43,58,0.35) 60%, transparent 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 1.25rem;
+    }
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300; color: #fff; line-height: 1.08;
+      margin-bottom: 1.5rem; max-width: 700px;
+    }
+    .hero-headline em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.78);
+      line-height: 1.75; max-width: 480px; font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-gold {
+      display: inline-block; background: var(--gold); color: #fff;
+      text-decoration: none; padding: 0.9rem 2.2rem;
+      font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      font-weight: 700; transition: background 0.25s;
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline-white {
+      display: inline-block; background: transparent; color: #fff;
+      text-decoration: none; padding: 0.9rem 2.2rem;
+      font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      font-weight: 700; border: 2px solid rgba(255,255,255,0.6);
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.4); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: ''; width: 1px; height: 40px; background: rgba(255,255,255,0.3);
+    }
+    @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ── STATS BAR ── */
+    #stats {
+      background: var(--navy); padding: 0;
+    }
+    .stats-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .stat-item {
+      padding: 2.5rem 2rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); font-weight: 700;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 6rem 2.5rem; }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400;
+      color: var(--navy); line-height: 1.15; margin-bottom: 1.25rem;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--gray); line-height: 1.8;
+      max-width: 560px; font-weight: 300;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--cream); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+      margin-top: 3.5rem;
+    }
+    .service-card {
+      background: #fff; padding: 3rem 2.5rem;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .service-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .service-icon {
+      width: 48px; height: 48px; margin-bottom: 1.5rem;
+      border: 1px solid var(--border); display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem;
+    }
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 500; color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.75; font-weight: 300; }
+
+    /* ── ABOUT ── */
+    #about { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block;
+    }
+    .about-img-accent {
+      position: absolute; bottom: -2rem; right: -2rem;
+      width: 55%; aspect-ratio: 1; object-fit: cover;
+      border: 6px solid #fff;
+    }
+    .about-text { padding-right: 2rem; }
+    .about-body { font-size: 1rem; color: var(--gray); line-height: 1.85; font-weight: 300; margin-bottom: 2rem; }
+    .about-highlights { display: flex; gap: 3rem; margin-bottom: 2.5rem; }
+    .about-hl-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; color: var(--gold); font-weight: 300; line-height: 1;
+    }
+    .about-hl-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); margin-top: 0.3rem; }
+
+    /* ── LISTINGS ── */
+    #listings { background: var(--cream); }
+    .listings-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+    .listings-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .listing-card { background: #fff; overflow: hidden; transition: box-shadow 0.3s; }
+    .listing-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    .listing-img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+      background: #e8e4dc;
+    }
+    .listing-img-placeholder {
+      width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, #e8e4dc 0%, #d4cfc6 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: rgba(28,43,58,0.2);
+    }
+    .listing-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--gold); color: #fff;
+      font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+      font-weight: 700; padding: 0.3rem 0.75rem;
+    }
+    .listing-img-wrap { position: relative; }
+    .listing-body { padding: 1.5rem; }
+    .listing-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 500; color: var(--navy); margin-bottom: 0.3rem;
+    }
+    .listing-address { font-size: 0.82rem; color: var(--gray); margin-bottom: 0.75rem; }
+    .listing-details {
+      display: flex; gap: 1.25rem;
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--navy); font-weight: 700; border-top: 1px solid var(--light);
+      padding-top: 0.75rem;
+    }
+
+    /* ── AREAS ── */
+    #areas { background: #fff; }
+    .areas-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .area-card {
+      position: relative; overflow: hidden; cursor: pointer;
+      aspect-ratio: 4/3;
+    }
+    .area-card-bg {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .area-card:hover .area-card-bg { transform: scale(1.06); }
+    .area-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(28,43,58,0.75) 0%, transparent 60%);
+    }
+    .area-card-label {
+      position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 2;
+    }
+    .area-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400; color: #fff; line-height: 1;
+    }
+    .area-card-sub {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); margin-top: 0.25rem;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--navy); }
+    #testimonials .section-title { color: #fff; }
+    #testimonials .section-eyebrow { color: var(--gold); }
+    #testimonials .section-sub { color: rgba(255,255,255,0.5); max-width: 100%; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .testimonial-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 2.5rem; }
+    .testimonial-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1.25rem; }
+    .testimonial-text { font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.85; font-weight: 300; font-style: italic; margin-bottom: 1.5rem; }
+    .testimonial-author { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .testimonial-type { font-size: 0.68rem; color: rgba(255,255,255,0.35); margin-top: 0.2rem; }
+
+    /* ── AGENTS ── */
+    #agents { background: var(--cream); }
+    .agents-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3.5rem; }
+    .agent-card { background: #fff; overflow: hidden; }
+    .agent-photo {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      background: linear-gradient(135deg, #e8e4dc, #d4cfc6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: rgba(28,43,58,0.15);
+    }
+    .agent-body { padding: 1.75rem; text-align: center; }
+    .agent-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 500; color: var(--navy); margin-bottom: 0.25rem;
+    }
+    .agent-title { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 1rem; }
+    .agent-divider { width: 2.5rem; height: 1px; background: var(--border); margin: 0.75rem auto; }
+    .agent-contact { font-size: 0.8rem; color: var(--gray); line-height: 1.75; }
+    .agent-contact a { color: var(--gray); text-decoration: none; }
+    .agent-contact a:hover { color: var(--gold); }
+
+    /* ── CTA BAND ── */
+    #cta-band {
+      background: var(--gold); padding: 5rem 2.5rem; text-align: center;
+    }
+    .cta-band-inner { max-width: 700px; margin: 0 auto; }
+    .cta-band-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; color: #fff;
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    .cta-band-sub { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 2.5rem; font-weight: 300; }
+    .btn-white {
+      display: inline-block; background: #fff; color: var(--navy);
+      text-decoration: none; padding: 0.9rem 2.5rem;
+      font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;
+      transition: background 0.25s;
+    }
+    .btn-white:hover { background: var(--cream); }
+
+    /* ── CONTACT ── */
+    #contact { background: #fff; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+    .contact-info-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 400; color: var(--navy); margin-bottom: 0.75rem; }
+    .contact-info-sub { font-size: 0.95rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 2.5rem; }
+    .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+    .contact-detail-icon { font-size: 1.1rem; margin-top: 2px; }
+    .contact-detail-text { font-size: 0.9rem; color: var(--navy); line-height: 1.6; }
+    .contact-detail-text a { color: var(--navy); text-decoration: none; }
+    .contact-detail-text a:hover { color: var(--gold); }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label { display: block; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    .form-input, .form-textarea, .form-select {
+      width: 100%; border: 1px solid #e0dbd2; background: var(--cream);
+      padding: 0.85rem 1rem; font-family: 'Lato', sans-serif;
+      font-size: 0.9rem; color: var(--navy); outline: none;
+      transition: border-color 0.25s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--gold); }
+    .form-textarea { height: 130px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    #footer { background: var(--navy); padding: 4rem 2.5rem 2rem; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; color: #fff; letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+    .footer-brand-brokerage { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+    .footer-desc { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.8; font-weight: 300; }
+    .footer-col-title { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 1.25rem; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.6rem; }
+    .footer-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.25s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+    .footer-dre { font-size: 0.68rem; color: rgba(255,255,255,0.2); }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .rd1 { transition-delay: 0.1s; } .rd2 { transition-delay: 0.2s; }
+    .rd3 { transition-delay: 0.3s; } .rd4 { transition-delay: 0.4s; }
+    .rd5 { transition-delay: 0.5s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .services-grid, .listings-grid, .areas-grid, .testimonials-grid, .agents-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-accent { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 4rem 1.25rem; }
+      #nav { padding: 0 1.25rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: fixed;
+        top: 80px; left: 0; right: 0;
+        background: var(--navy); padding: 2rem 1.5rem; gap: 1.25rem;
+      }
+      .nav-links.open a { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+      .services-grid, .listings-grid, .areas-grid, .testimonials-grid, .agents-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .listings-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .hero-headline { font-size: 2.8rem; }
+      .about-highlights { gap: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="nav-logo-main">LVSL Real Estate</span>
+        <span class="nav-logo-sub">Christie's International Real Estate Sereno</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#listings">Listings</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#areas">Areas</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#agents">Our Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Bay Area Real Estate</p>
+      <h1 class="hero-headline reveal rd1">Your Bay Area.<br><em>Your Next Chapter.</em></h1>
+      <p class="hero-sub reveal rd2">Trusted guidance, white-glove service, and deep local expertise — from San Francisco to the South Bay and beyond.</p>
+      <div class="hero-btns reveal rd3">
+        <a href="#listings" class="btn-gold">View Listings</a>
+        <a href="#contact" class="btn-outline-white">Talk to Our Team</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- STATS -->
+  <div id="stats">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-val" data-target="500">0</div>
+        <div class="stat-label">Homes Sold</div>
+      </div>
+      <div class="stat-item reveal rd1">
+        <div class="stat-val" data-prefix="$" data-target="450" data-suffix="M+">$0</div>
+        <div class="stat-label">Total Sales Volume</div>
+      </div>
+      <div class="stat-item reveal rd2">
+        <div class="stat-val" data-target="15">0</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item reveal rd3">
+        <div class="stat-val" data-target="200">0</div>
+        <div class="stat-label">5-Star Reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">What We Do</p>
+      <h2 class="section-title reveal rd1">Full-Service Bay Area<br>Real Estate</h2>
+      <div class="services-grid">
+        <div class="service-card reveal rd1">
+          <div class="service-icon">🏠</div>
+          <div class="service-title">Sell Your Home</div>
+          <p class="service-desc">Strategic pricing, professional staging, and targeted marketing to get you the best return on your most valuable asset.</p>
+        </div>
+        <div class="service-card reveal rd2">
+          <div class="service-icon">🔑</div>
+          <div class="service-title">Buy With Confidence</div>
+          <p class="service-desc">We know the Bay Area market inside and out — from off-market opportunities to competitive offer strategies that win.</p>
+        </div>
+        <div class="service-card reveal rd3">
+          <div class="service-icon">📋</div>
+          <div class="service-title">Free Home Valuation</div>
+          <p class="service-desc">Get an accurate, data-driven estimate of your home's current market value — no obligation, no pressure.</p>
+        </div>
+        <div class="service-card reveal rd1">
+          <div class="service-icon">✈️</div>
+          <div class="service-title">Relocation Services</div>
+          <p class="service-desc">Moving to or from the Bay Area? We provide seamless end-to-end support to make your transition effortless.</p>
+        </div>
+        <div class="service-card reveal rd2">
+          <div class="service-icon">💰</div>
+          <div class="service-title">Investment Properties</div>
+          <p class="service-desc">Identify high-performing investment opportunities and build long-term wealth through Bay Area real estate.</p>
+        </div>
+        <div class="service-card reveal rd3">
+          <div class="service-icon">🏢</div>
+          <div class="service-title">Luxury Market</div>
+          <p class="service-desc">Backed by Christie's International Real Estate, we bring unparalleled reach to buyers and sellers in the luxury segment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section id="listings">
+    <div class="section-inner">
+      <div class="listings-header">
+        <div>
+          <p class="section-eyebrow reveal">Properties</p>
+          <h2 class="section-title reveal rd1">Featured Listings</h2>
+        </div>
+        <a href="#contact" class="btn-gold reveal">View All Listings</a>
+      </div>
+      <div class="listings-grid">
+        <div class="listing-card reveal rd1">
+          <div class="listing-img-wrap">
+            <div class="listing-img-placeholder">🏙️</div>
+            <div class="listing-badge">Active</div>
+          </div>
+          <div class="listing-body">
+            <div class="listing-price">$1,040,000</div>
+            <div class="listing-address">401 Harrison St #18G · San Francisco, CA</div>
+            <div class="listing-details">
+              <span>1 Bed</span><span>1 Bath</span><span>758 sqft</span>
+            </div>
+          </div>
+        </div>
+        <div class="listing-card reveal rd2">
+          <div class="listing-img-wrap">
+            <div class="listing-img-placeholder">🌉</div>
+            <div class="listing-badge">Coming Soon</div>
+          </div>
+          <div class="listing-body">
+            <div class="listing-price">Contact for Price</div>
+            <div class="listing-address">San Francisco, CA</div>
+            <div class="listing-details">
+              <span>TBD</span>
+            </div>
+          </div>
+        </div>
+        <div class="listing-card reveal rd3">
+          <div class="listing-img-wrap">
+            <div class="listing-img-placeholder">🌁</div>
+            <div class="listing-badge">Coming Soon</div>
+          </div>
+          <div class="listing-body">
+            <div class="listing-price">Contact for Price</div>
+            <div class="listing-address">Bay Area, CA</div>
+            <div class="listing-details">
+              <span>TBD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <div style="width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,#e8e4dc,#c8b89a);display:flex;align-items:center;justify-content:center;font-size:5rem;color:rgba(28,43,58,0.15);">🏙️</div>
+          <div style="position:absolute;bottom:-2rem;right:-2rem;width:55%;aspect-ratio:1;background:linear-gradient(135deg,#1C2B3A,#2d4356);border:6px solid #fff;display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(200,169,110,0.4);">🌉</div>
+        </div>
+        <div class="about-text reveal rd2">
+          <p class="section-eyebrow">Who We Are</p>
+          <h2 class="section-title">Bay Area Experts.<br>Personal Service.</h2>
+          <p class="about-body">The LVSL Real Estate Team brings deep Bay Area market knowledge and the global reach of Christie's International Real Estate Sereno to every transaction. Whether you're buying your first home or selling a luxury estate, we deliver an experience built on integrity, expertise, and genuine care for our clients.</p>
+          <p class="about-body">We don't just help you move — we help you move forward with clarity and confidence.</p>
+          <div class="about-highlights">
+            <div>
+              <div class="about-hl-val">500+</div>
+              <div class="about-hl-label">Homes Sold</div>
+            </div>
+            <div>
+              <div class="about-hl-val">$450M+</div>
+              <div class="about-hl-label">In Sales</div>
+            </div>
+            <div>
+              <div class="about-hl-val">15+</div>
+              <div class="about-hl-label">Years in Bay Area</div>
+            </div>
+          </div>
+          <a href="#contact" class="btn-gold">Meet the Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section id="areas">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">Where We Work</p>
+      <h2 class="section-title reveal rd1">Bay Area Communities</h2>
+      <p class="section-sub reveal rd2">From the heart of San Francisco to the Peninsula, East Bay, and beyond — we know every neighborhood, every market.</p>
+      <div class="areas-grid">
+        <div class="area-card reveal rd1">
+          <div class="area-card-bg" style="background:linear-gradient(135deg,#1C2B3A,#2d4a5e);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌉</div>
+          <div class="area-card-label">
+            <div class="area-card-name">San Francisco</div>
+            <div class="area-card-sub">The City</div>
+          </div>
+        </div>
+        <div class="area-card reveal rd2">
+          <div class="area-card-bg" style="background:linear-gradient(135deg,#2d3a2d,#3d5c3a);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌿</div>
+          <div class="area-card-label">
+            <div class="area-card-name">Peninsula</div>
+            <div class="area-card-sub">San Mateo · Palo Alto · Menlo Park</div>
+          </div>
+        </div>
+        <div class="area-card reveal rd3">
+          <div class="area-card-bg" style="background:linear-gradient(135deg,#3a2d1c,#5c4a2d);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;">⛰️</div>
+          <div class="area-card-label">
+            <div class="area-card-name">East Bay</div>
+            <div class="area-card-sub">Oakland · Berkeley · Walnut Creek</div>
+          </div>
+        </div>
+        <div class="area-card reveal rd1">
+          <div class="area-card-bg" style="background:linear-gradient(135deg,#1c2d3a,#2d4a5e);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;">🏖️</div>
+          <div class="area-card-label">
+            <div class="area-card-name">South Bay</div>
+            <div class="area-card-sub">San Jose · Cupertino · Sunnyvale</div>
+          </div>
+        </div>
+        <div class="area-card reveal rd2">
+          <div class="area-card-bg" style="background:linear-gradient(135deg,#2d1c3a,#4a2d5e);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌊</div>
+          <div class="area-card-label">
+            <div class="area-card-name">Marin County</div>
+            <div class="area-card-sub">Sausalito · Mill Valley · Tiburon</div>
+          </div>
+        </div>
+        <div class="area-card reveal rd3">
+          <div class="area-card-bg" style="background:linear-gradient(135deg,#3a1c1c,#6b3030);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;">🍷</div>
+          <div class="area-card-label">
+            <div class="area-card-name">Wine Country</div>
+            <div class="area-card-sub">Napa · Sonoma · Healdsburg</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">Client Stories</p>
+      <h2 class="section-title reveal rd1">Real Results.<br>Real Relationships.</h2>
+      <p class="section-sub reveal rd2">Our clients are at the heart of everything we do — and their stories speak volumes.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal rd1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Nicholas and the LVSL team made selling our SF condo effortless. From pricing strategy to closing, every step was handled with professionalism and care. We got over asking — and couldn't be happier."</p>
+          <div class="testimonial-author">Sarah & James M.</div>
+          <div class="testimonial-type">Happy Sellers · San Francisco</div>
+        </div>
+        <div class="testimonial-card reveal rd2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"As first-time buyers in a competitive market, we needed an agent who truly had our back. The LVSL team guided us through every offer and we landed our dream home in the East Bay."</p>
+          <div class="testimonial-author">Marcus T.</div>
+          <div class="testimonial-type">First-Time Buyer · Oakland</div>
+        </div>
+        <div class="testimonial-card reveal rd3">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"We relocated from New York and knew nothing about the Bay Area market. LVSL handled everything — area tours, virtual showings, and a seamless close. Exceptional service from start to finish."</p>
+          <div class="testimonial-author">The Rodriguez Family</div>
+          <div class="testimonial-type">Relocation Buyers · Peninsula</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS -->
+  <section id="agents">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">The Team</p>
+      <h2 class="section-title reveal rd1">Meet LVSL</h2>
+      <p class="section-sub reveal rd2">Experienced. Connected. Committed to you.</p>
+      <div class="agents-grid">
+        <div class="agent-card reveal rd1">
+          <div class="agent-photo">👤</div>
+          <div class="agent-body">
+            <div class="agent-name">Nicholas Ramos</div>
+            <div class="agent-title">Listing Agent</div>
+            <div class="agent-divider"></div>
+            <div class="agent-contact">
+              Christie's International Real Estate Sereno<br>
+              <a href="tel:9252603882">Mobile (925) 260-3882</a><br>
+              <a href="mailto:nickramos@christiesrealestatenorcal.com">nickramos@christiesrealestatenorcal.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="agent-card reveal rd2">
+          <div class="agent-photo">👤</div>
+          <div class="agent-body">
+            <div class="agent-name">Lynn</div>
+            <div class="agent-title">Listing Agent</div>
+            <div class="agent-divider"></div>
+            <div class="agent-contact">
+              Christie's International Real Estate Sereno
+            </div>
+          </div>
+        </div>
+        <div class="agent-card reveal rd3">
+          <div class="agent-photo">➕</div>
+          <div class="agent-body">
+            <div class="agent-name">Join Our Team</div>
+            <div class="agent-title">We're Growing</div>
+            <div class="agent-divider"></div>
+            <div class="agent-contact">
+              Interested in joining LVSL?<br>
+              <a href="#contact">Get in touch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div id="cta-band">
+    <div class="cta-band-inner">
+      <h2 class="cta-band-title reveal">Ready to Make Your Move?</h2>
+      <p class="cta-band-sub reveal rd1">Whether you're buying, selling, or just exploring your options — we're here to help every step of the way.</p>
+      <a href="#contact" class="btn-white reveal rd2">Start the Conversation</a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="section-eyebrow">Get In Touch</p>
+          <h2 class="section-title">Let's Talk<br>Real Estate.</h2>
+          <p class="contact-info-sub">Whether you have questions about buying, selling, or the Bay Area market — reach out. We'd love to hear from you.</p>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">📞</span>
+            <div class="contact-detail-text"><a href="tel:9252603882">(925) 260-3882</a></div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">✉️</span>
+            <div class="contact-detail-text"><a href="mailto:nickramos@christiesrealestatenorcal.com">nickramos@christiesrealestatenorcal.com</a></div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">📍</span>
+            <div class="contact-detail-text">San Francisco Bay Area, CA</div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">🏢</span>
+            <div class="contact-detail-text">Christie's International Real Estate Sereno</div>
+          </div>
+        </div>
+        <div class="reveal rd2">
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-input" name="first_name" placeholder="Jane" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" name="last_name" placeholder="Smith">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" name="email" placeholder="jane@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="tel" class="form-input" name="phone" placeholder="(415) 000-0000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">I'm interested in</label>
+              <select class="form-select" name="interest">
+                <option value="">Select one...</option>
+                <option>Buying a Home</option>
+                <option>Selling a Home</option>
+                <option>Home Valuation</option>
+                <option>Investment Property</option>
+                <option>Relocation</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" name="message" placeholder="Tell us a little about what you're looking for..."></textarea>
+            </div>
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY">
+            <button type="submit" class="btn-gold" style="width:100%;border:none;cursor:pointer;font-family:'Lato',sans-serif;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">LVSL Real Estate Team</div>
+          <div class="footer-brand-brokerage">Christie's International Real Estate Sereno</div>
+          <p class="footer-desc">Trusted Bay Area real estate guidance backed by the global reach of Christie's International Real Estate. Serving buyers and sellers across San Francisco and the greater Bay Area.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Real Estate</div>
+          <ul class="footer-links">
+            <li><a href="#listings">Featured Listings</a></li>
+            <li><a href="#services">Buy With Us</a></li>
+            <li><a href="#services">Sell With Us</a></li>
+            <li><a href="#contact">Home Valuation</a></li>
+            <li><a href="#services">Relocation</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Explore</div>
+          <ul class="footer-links">
+            <li><a href="#areas">San Francisco</a></li>
+            <li><a href="#areas">Peninsula</a></li>
+            <li><a href="#areas">East Bay</a></li>
+            <li><a href="#areas">South Bay</a></li>
+            <li><a href="#areas">Marin County</a></li>
+            <li><a href="#areas">Wine Country</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#agents">Our Team</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 LVSL Real Estate Team · Christie's International Real Estate Sereno · All rights reserved.</div>
+        <div class="footer-dre">DRE #00000000</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hamburger
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+    document.querySelectorAll('#nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Stats counter
+    const statsIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = +el.dataset.target;
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        let start = 0;
+        const duration = 1800;
+        const step = (timestamp) => {
+          if (!start) start = timestamp;
+          const progress = Math.min((timestamp - start) / duration, 1);
+          const val = Math.floor(progress * target);
+          el.textContent = prefix + val + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = prefix + target + suffix;
+        };
+        requestAnimationFrame(step);
+        statsIO.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-val[data-target]').forEach(el => statsIO.observe(el));
+
+    // Form submit
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(e.target)))
+        });
+        if (res.ok) {
+          btn.textContent = '✓ Message Sent';
+          btn.style.background = '#2d6a4f';
+          e.target.reset();
+        } else throw new Error();
+      } catch {
+        btn.textContent = 'Error — Try Again';
+        btn.style.background = '#c0392b';
+      }
+      setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; }, 4000);
+    }
+  </script>
+</body>
+</html>
